@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>NOVA X — Home</title>
+<style>
+:root{color-scheme:dark;--bg:#050505;--panel:#111;--muted:#858585;--line:#ffffff20;--white:#f5f5f5}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 76% 8%,#242424 0,transparent 32%),linear-gradient(145deg,#080808,#030303 65%)}
+button{font:inherit;color:inherit}.shell{min-height:100vh;padding:28px clamp(20px,5vw,76px) 42px;max-width:1600px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;letter-spacing:.22em;font-weight:800}.mark{width:34px;height:34px;border:1px solid #fff;border-radius:11px;display:grid;place-items:center;font-size:18px;transform:rotate(-8deg)}.brand small{display:block;color:#888;font-size:9px;letter-spacing:.3em;font-weight:500;margin-top:3px}
+.nav{display:flex;gap:8px;align-items:center}.nav button,.profile,.action{border:1px solid transparent;background:transparent;border-radius:999px;padding:10px 16px;color:#999;cursor:pointer;transition:.2s}.nav button:hover,.nav button.active{color:#fff;background:#ffffff12;border-color:#ffffff1a}.profile{border-color:var(--line);color:#eee}
+.hero{padding:clamp(48px,9vh,100px) 0 44px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end}.eyebrow{font-size:11px;letter-spacing:.28em;color:#aaa;text-transform:uppercase}.hero h1{font-size:clamp(48px,8vw,106px);line-height:.92;letter-spacing:-.075em;margin:18px 0 16px;font-weight:750}.hero h1 span{color:#777}.sub{color:#999;max-width:470px;line-height:1.7;font-size:14px}.hero-side{justify-self:end;text-align:right;color:#888;font-size:12px;line-height:1.8}.hero-side strong{display:block;color:#eee;font-size:26px;letter-spacing:-.04em}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:12px 0 18px}.section-head h2{font-size:17px;letter-spacing:.02em;margin:0}.section-head span{font-size:11px;color:#777;letter-spacing:.16em}
+.games{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px}.game{position:relative;min-height:260px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#222,#090909 70%);padding:22px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}.game:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 75% 30%,#ffffff30,transparent 35%),linear-gradient(130deg,transparent 20%,#ffffff0b);}.game:first-child{min-height:300px}.game:hover,.game:focus-visible,.game.selected{transform:translateY(-5px);border-color:#fff9;box-shadow:0 18px 60px #000b,0 0 0 1px #ffffff12}.game:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:4px}.game-art{position:absolute;right:8%;top:14%;font-size:clamp(70px,11vw,150px);font-weight:900;letter-spacing:-.12em;color:#ffffff12;z-index:-1;user-select:none}.game:nth-child(2) .game-art{font-size:130px;transform:rotate(-12deg)}.game:nth-child(3) .game-art{font-size:115px;transform:rotate(12deg)}
+.tag{font-size:9px;letter-spacing:.2em;color:#aaa}.game h3{font-size:25px;letter-spacing:-.05em;margin:0 0 5px}.game p{margin:0;color:#888;font-size:11px}.play{align-self:flex-start;margin-top:16px;border:1px solid #ffffff35;border-radius:99px;background:#ffffff0c;padding:9px 15px;font-size:11px;letter-spacing:.08em}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.tile{border:1px solid var(--line);border-radius:18px;padding:20px;background:#ffffff06;display:flex;align-items:center;justify-content:space-between;gap:20px}.tile h3{margin:0 0 6px;font-size:14px}.tile p{margin:0;color:#888;font-size:11px}.tile .symbol{font-size:25px;color:#aaa}
+.footer{display:flex;justify-content:space-between;gap:12px;margin-top:38px;color:#555;font-size:10px;letter-spacing:.12em}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f2f2f2;color:#111;border-radius:99px;padding:12px 18px;font-size:12px;transition:.25s;box-shadow:0 8px 30px #0008}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.shell{padding:20px}.nav{gap:0}.nav button{padding:9px;font-size:11px}.hero{grid-template-columns:1fr;padding:55px 0 30px}.hero-side{justify-self:start;text-align:left}.games{grid-template-columns:1fr}.game,.game:first-child{min-height:230px}.lower{grid-template-columns:1fr}.footer{flex-direction:column}}
+@media(max-width:420px){.nav button:nth-child(2){display:none}.brand{font-size:13px}.profile{padding:9px 11px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+  <div class="brand"><div class="mark">N</div><div>NOVA X<small>CONSOLE INTERFACE CONCEPT</small></div></div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-tab="Home">Home</button><button data-tab="Games">Games</button><button data-tab="Media">Media</button><button data-tab="Library">Library</button>
+  </nav>
+  <button class="profile" id="profile" aria-label="Open profile">◉ &nbsp; PLAYER</button>
+</header>
+<main>
+<section class="hero">
+  <div><div class="eyebrow">Welcome back · System online</div><h1>PLAY<br><span>WITHOUT</span><br>LIMITS.</h1><p class="sub">A new space for your games, media and moments. Minimal by design. Made to feel like yours.</p></div>
+  <div class="hero-side"><strong id="clock">--:--</strong><span id="date">YOUR CONSOLE · NOVA X</span><br><span>ALL SYSTEMS READY&nbsp; ◉</span></div>
+</section>
+<section>
+  <div class="section-head"><h2>Continue your journey</h2><span>YOUR SPACE / 01</span></div>
+  <div class="games">
+    <article class="game selected" tabindex="0" role="button" data-game="Eclipse Protocol"><div><div class="tag">FEATURED · SINGLE PLAYER</div><div class="game-art">NX</div></div><div><h3>Eclipse Protocol</h3><p>Unknown worlds. Unwritten rules.</p><button class="play">OPEN GAME ↗</button></div></article>
+    <article class="game" tabindex="0" role="button" data-game="Neon Drift"><div><div class="tag">RACING · ARCADE</div><div class="game-art">///</div></div><div><h3>Neon Drift</h3><p>Find your line. Own the night.</p><button class="play">OPEN GAME ↗</button></div></article>
+    <article class="game" tabindex="0" role="button" data-game="Silent Sector"><div><div class="tag">ACTION · ADVENTURE</div><div class="game-art">◈</div></div><div><h3>Silent Sector</h3><p>Every signal hides a story.</p><button class="play">OPEN GAME ↗</button></div></article>
+  </div>
+</section>
+<section class="lower">
+  <div class="tile"><div><h3>Explore your library</h3><p>Your collection, one clean space.</p></div><div class="symbol">▤</div></div>
+  <div class="tile"><div><h3>System experience</h3><p>Personalise the way you play.</p></div><div class="symbol">✳</div></div>
+</section>
+</main>
+<footer class="footer"><span>NOVA X · VERSION 0.1.0</span><span>AN INDEPENDENT COMMUNITY UI CONCEPT</span></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const toast=document.getElementById('toast');let toastTimer;
+function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2100)}
+function updateClock(){const now=new Date();document.getElementById('clock').textContent=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});document.getElementById('date').textContent=now.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'}).toUpperCase()}
+updateClock();setInterval(updateClock,30000);
+document.querySelectorAll('.nav button').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));button.classList.add('active');notify(button.dataset.tab+' view · concept preview')}));
+document.querySelectorAll('.game').forEach(card=>{const choose=()=>{document.querySelectorAll('.game').forEach(c=>c.classList.remove('selected'));card.classList.add('selected');notify(card.dataset.game+' selected · game launching is not connected')};card.addEventListener('click',e=>{if(e.target.closest('.play'))e.stopPropagation();choose()});card.querySelector('.play').addEventListener('click',e=>{e.stopPropagation();choose()});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}})});
+document.getElementById('profile').addEventListener('click',()=>notify('Player profile · coming soon'));
+</script>
+</body>
+</html>
